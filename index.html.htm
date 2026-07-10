@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow | Admin Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- LOGIN PAGE -->
+
+    <section class="login-page" id="loginPage">
+
+        <div class="login-left">
+
+            <div class="brand">
+                <div class="brand-icon">T</div>
+                <h2>TaskFlow</h2>
+            </div>
+
+            <div class="login-content">
+
+                <p class="welcome">WELCOME BACK</p>
+
+                <h1>
+                    Manage your team.<br>
+                    <span>Achieve more.</span>
+                </h1>
+
+                <p class="description">
+                    Track employee tasks, monitor progress and manage your
+                    team's work from one powerful dashboard.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="login-right">
+
+            <div class="login-card">
+
+                <h2>Admin Login</h2>
+
+                <p>Enter your credentials to access the dashboard</p>
+
+                <form id="loginForm">
+
+                    <label>Admin Username</label>
+
+                    <input
+                        type="text"
+                        id="username"
+                        placeholder="Enter username"
+                        required
+                    >
+
+                    <label>Password</label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter password"
+                        required
+                    >
+
+                    <button type="submit">
+                        Login to Dashboard
+                    </button>
+
+                    <p id="loginError"></p>
+
+                </form>
+
+                <div class="demo-login">
+                    Demo Login: <b>admin</b> / <b>admin123</b>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- DASHBOARD -->
+
+    <section class="dashboard hidden" id="dashboard">
+
+        <aside class="sidebar">
+
+            <div class="logo">
+
+                <div class="brand-icon">T</div>
+
+                <h2>TaskFlow</h2>
+
+            </div>
+
+
+            <nav>
+
+                <button class="nav-item active">
+                    Dashboard
+                </button>
+
+                <button class="nav-item">
+                    Employees
+                </button>
+
+                <button class="nav-item">
+                    Task Management
+                </button>
+
+            </nav>
+
+
+            <button class="logout-btn" onclick="logout()">
+                Logout
+            </button>
+
+        </aside>
+
+
+
+        <main class="main-content">
+
+            <header>
+
+                <div>
+
+                    <h1>Task Management</h1>
+
+                    <p>Manage and track employee work progress</p>
+
+                </div>
+
+                <button class="add-task-btn" onclick="openModal()">
+                    + Add New Task
+                </button>
+
+            </header>
+
+
+
+            <!-- STATISTICS -->
+
+            <div class="stats">
+
+                <div class="stat-card">
+
+                    <p>Total Tasks</p>
+
+                    <h2 id="totalTasks">0</h2>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <p>Completed</p>
+
+                    <h2 id="completedTasks">0</h2>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <p>Pending</p>
+
+                    <h2 id="pendingTasks">0</h2>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- TASK TABLE -->
+
+            <div class="task-section">
+
+                <div class="task-header">
+
+                    <h2>Employee Tasks</h2>
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search employee..."
+                        onkeyup="searchTasks()"
+                    >
+
+                </div>
+
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>EMPLOYEE ID</th>
+
+                                <th>EMPLOYEE NAME</th>
+
+                                <th>TASK TITLE</th>
+
+                                <th>STATUS</th>
+
+                                <th>ACTION</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="taskTable">
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </section>
+
+
+
+    <!-- ADD TASK MODAL -->
+
+    <div class="modal hidden" id="taskModal">
+
+        <div class="modal-card">
+
+            <div class="modal-header">
+
+                <h2>Add Employee Task</h2>
+
+                <button onclick="closeModal()">×</button>
+
+            </div>
+
+
+            <form id="taskForm">
+
+                <label>Employee ID</label>
+
+                <input
+                    type="text"
+                    id="employeeId"
+                    placeholder="Example: EMP001"
+                    required
+                >
+
+
+                <label>Employee Name</label>
+
+                <input
+                    type="text"
+                    id="employeeName"
+                    placeholder="Enter employee name"
+                    required
+                >
+
+
+                <label>Task Title</label>
+
+                <input
+                    type="text"
+                    id="taskTitle"
+                    placeholder="Enter work title"
+                    required
+                >
+
+
+                <label>Task Status</label>
+
+                <select id="taskStatus">
+
+                    <option value="Pending">
+                        Pending
+                    </option>
+
+                    <option value="Completed">
+                        Completed
+                    </option>
+
+                </select>
+
+
+                <button type="submit" class="save-btn">
+                    Add Task
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
